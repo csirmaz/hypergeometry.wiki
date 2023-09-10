@@ -1,0 +1,17 @@
+Ray tracing is a very useful and basic tool in CGI when creating 2D images out of 3D scenes. In essence it means that instead of projecting the 3D objects (vertices, edges, faces) onto a 2D plane using perspective projection, we start with a given pixel on the screen, and figure out what colour it should be by shooting a "ray" from the focal point of the projection through this pixel, and calculate which 3D object it hits and where.
+
+(For our current purposes, we focus on this aspect of ray tracing, and ignore tracing light rays from lamps, shadows, reflected and refracted light, etc.)
+
+This is quite a useful approach as we don't need to deal with representing complicated polygons that are the projections of our polytopes, manage which object obscures with other object, and so on. This is all automatically handed to us by calculating which is the first object that the ray hits. What is more, we also get a point on the surface of the object itself where the ray intersects it, and we can use this point to calculate basic lighting effects by comparing the normal vector of the surface at that point to the directions towards light sources and the camera.
+
+Our aim is to use ray tracing to generate 2D images of 4D scenes. But how to extend this tool to higher dimensions? To do so, we use an optimisation step for ray tracing, which actually combines traditional projection with it. Given a collection of 4D objects, we first generate their 3D and 2D images via the 4D->3D and 3D->2D perspective projections and pre-set cameras.
+
+In order to avoid having to consider, for every pixel and ray, every object to see if the ray intersects it, we first compare the pixel on the 2D screen (image) to the 2D images of the objects. We focus on those objects only whose image contains the pixel. This optimisation trick will be very useful in dealing with ray tracing in higher dimensions.
+
+To extend the notion of ray tracing itself, we walk backwards through the steps of perspective projections. The last step is the 3D->2D projection, the equivalent of which is to shoot a ray through the pixel on the 2D screen (image). This ray is confined to a 3D space which is itself the 3D image space of the 4D->3D projection. Now we already have the 3D images of all our objects in this 3D image space, so what we do is select the object(s)* whose 3D images the ray hits first, that is, whose images intersect the ray closest to the focal point. Clearly, they obscure all other 3D objects in the final 3D->2D projection.
+
+This gives us a 3D point on the 3D ray where the intersection happens. Just like before, we can shoot a ray through this point in the 3D image and the focal point of the 4D->3D camera to get a new ray, now in the 4D space. We check where the list of remaining objects intersect this ray, and choose the closest one(s).* Clearly these objects obscure all others in the 4D->3D projection step, so these are the ones we need to render in our picture. (If we have multiple objects here, we need to break the tie.) Ultimately this leads to a 4D intersection point and a single objects in the 4D space which we can use to calculate the colour associated with the original pixel on our 2D screen.
+
+This logic is implemented in hypergeometry.renderer.Renderer.process_img_pixel().
+
+* When representing a 4D scene in 2D, we will almost always have multiple objects intersecting the rays at exactly the same point. This is surprising, but we will explain - and describe how to deal with this issue - in another post.
