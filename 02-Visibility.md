@@ -1,0 +1,7 @@
+When we build or imagine a higher-dimensional world and how things look in it, for our purposes we stick to Euclidean geometry, and we assume a point-like photon that travels in a straight line. When it comes to the things populating the world, we will use d-dimensional polytopes whose sides (borders) are d-1-dimensional polytopes we may call cells.
+
+For the cells of the polytopes of our world we'll likely stick to hypercubes and parallelotopes, or simplices arranged in a mesh.
+
+One observation on how these objects can appear to an inhabitant of a d-dimensional world is that while the d-1-dimensional cells of the object are bounded by d-2-dimensional sides, and so on, a ray of light going towards an object is extremely unlikely to hit anything but the middle of a d-1-dimensional cell - but it is guaranteed to hit a cell if it hits the object.
+
+This is similar to the case of a 3D polytope where the light is guaranteed to hit a 2D face if it hits the polytope, but is extremely unlikely to hit a 1D edge or a 0D vertex. Therefore 3D rendering software universally deals with 2D shapes and boundaries in a 3D space. We will do the same, and use d-1-dimensional cells (see the ObjectFace class) in a d-dimensional space.
