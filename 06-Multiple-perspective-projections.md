@@ -1,0 +1,7 @@
+A traditional perspective projection makes use of a 2D plane, the screen, and a focal point outside it. To find the projection of a point, we take the line that contains both the point and the focal point, and find where it intersects the 2D screen.
+
+What a perspective projection can "see" is everything that lines containing the focal point and an arbitrary point on the screen go through, or "scan". It is easy to see that even if we put the 2D screen and the focal point in a 4D (or higher dimensional) space, these lines only scan a 3D subspace. Points on these lines have three freedoms: two determine the point on the screen, and a third determines where we are along the line itself.
+
+How can such a perspective projection be extended, then, to project a 4D scene onto a 2D screen? The trick is to use a series of perspective projections. If we take a 3D space as the screen and a focal point outside it, the rays connecting the focal point to points on the screen scan the whole 4D space. So we use such a 4D->3D perspective projection first, followed by a traditional 3D->2D projection. All projections have their own independent settings for the placement of the screen and the focal point.
+
+An open question is whether each stage (4D, then 3D) should have their own lights defined as well, or if this should be restricted to the starting 4D space. If the latter, then basically every 3D face of the 4D objects in the scene will have more or less uniform shade, while lights in the 3D stage could reveal the edges of 2D faces as well.
