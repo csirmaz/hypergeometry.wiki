@@ -1,0 +1,9 @@
+Recently I have become interested in what it would be like to live in a four-dimensional space. I have, for example, started making some abstract paintings, and it would be quite interesting to try to render a 4D landscape on canvas. As part of this project I am also developing a software package called hypergeometry in Python, that can do various geometric operations on arbitrarily-many-dimensional points and vectors. It is on GitHub and is a work in progress.
+
+To approximate how an inhabitant of a 4D space may see a 4D object, we will use perspective projection. However, the usual technique of employing a 2D picture plane and a focal point is clearly insufficient: all the rays connecting points of the 2D plane with a point outside it in 4D space still only scan a 3D subspace. Many points in the 4D space would have no projection.
+
+The situation is easier to visualise in our familiar 3D space, if we imagine trying to create a 1D image. The rays connecting the points on a 1D picture "plane" (actually, a line) with a point in 3D space scan a 2D plane, which is a subspace of the whole 3D space.
+
+What should we do, then? One option could be to take not a focus point, but a focus line, but that does not immediately give us an indication as to what part of the 4D world will obscure another part. The solution I am pursuing is to use a series of perspective projections, each reducing the dimensions by one. So first we project onto a 3D picture space from an external point in the 4D space, and then from there onto a 2D picture plane from a focus point in the 3D subspace. While an inhabitant of a 4D space may very well have a 3D retina, this double projection can create an image we can display.
+
+This kind of step-down is what Point.persp_reduce(f) and Poly.persp_reduce(f) do in the code: project a D-dimensional point onto the x_D=0 subspace (so where the last coordinate is 0 and then discarded) using the point (0, 0, ..., f).
