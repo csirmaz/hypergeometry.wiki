@@ -1,0 +1,7 @@
+A Camera object collects the settings for a particular perspective projection that reduces the number of dimensions of a point or object by 1. For this we need a focal point, a point in the original space through which the rays of the perspective projection go, and a screen, a subspace of the original space onto which we project.
+
+Since the screen can be placed anywhere, we use a Span to defined it, which consists of an "origin" point the screen goes through, and a basis (frame) of vectors that span the screen. In addition to this, we only need a focal distance, the distance between the screen and the focal point. We assume that this is measured between the "origin" point and the focal point.
+
+However, we also need an orientation for the screen, or, which is equivalent, information on which side of the screen the focal point is on. To do this easily, we actually use a Span that has as many vectors as the original (full) space, and use the last vector to designated this orientation: the focal point is in the direction of this vector.
+
+It makes sense to prescribe that this last vector is perpendicular to all other vectors and has unit length, but since we are not interested in scaling or shearing the projected image, we prescribe that the vectors in the Span form an orthonormal basis.
