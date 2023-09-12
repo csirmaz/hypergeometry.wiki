@@ -1,5 +1,6 @@
 # Research notes and blog posts related to the Hypergeometry library and creating 2D projections of 4D scenes
 
+- [[08 Inversion: handling objects partially behind the camera]]
 - [[07 Extending ray tracing to higher dimensions]]
 - [[06 Multiple perspective projections]]
 - [[05 Processing degenerate bodies by breaking them down and inflating them with random vectors]]
